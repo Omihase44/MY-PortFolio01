@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Onkar Hase - Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    canvas#bgCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: black;
+    }
+    /* subtle focus outline for accessibility */
+    a:focus, button:focus, input:focus, textarea:focus {
+      outline: 3px solid rgba(59,130,246,0.25);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="text-gray-100 antialiased">
+
+  <!-- Background Canvas -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Navbar -->
+  <nav class="fixed w-full bg-black bg-opacity-60 backdrop-blur-md z-50 shadow-lg">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-xl font-bold text-white">Onkar Hase</h1>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex space-x-6 items-center">
+        <a href="#about" class="hover:text-blue-400">About</a>
+        <a href="#education" class="hover:text-blue-400">Education</a>
+        <a href="#skills" class="hover:text-blue-400">Skills</a>
+        <a href="#projects" class="hover:text-blue-400">Projects</a>
+        <a href="#experience" class="hover:text-blue-400">Experience</a>
+        <a href="#certifications" class="hover:text-blue-400">Certificates</a>
+        <a href="#contact" class="hover:text-blue-400">Contact</a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="menu-btn" aria-label="Open menu" class="md:hidden text-white text-2xl">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="menu" class="hidden md:hidden bg-black bg-opacity-90 px-6 pb-4">
+      <div class="flex flex-col space-y-3 pt-4">
+        <a href="#about" class="py-2 border-b border-gray-800">About</a>
+        <a href="#education" class="py-2 border-b border-gray-800">Education</a>
+        <a href="#skills" class="py-2 border-b border-gray-800">Skills</a>
+        <a href="#projects" class="py-2 border-b border-gray-800">Projects</a>
+        <a href="#experience" class="py-2 border-b border-gray-800">Experience</a>
+        <a href="#certifications" class="py-2 border-b border-gray-800">Certificates</a>
+        <a href="#contact" class="py-2">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="about" class="min-h-screen flex flex-col justify-center items-center text-center px-6 relative pt-20">
+    <!-- Your Photo -->
+    <img src="images/photo.jpg" alt="Onkar Hase" class="w-32 h-32 sm:w-40 sm:h-40 md:w-52 md:h-52 rounded-full border-4 border-blue-500 mb-6 shadow-lg object-cover">
+
+    <!-- Name & Profession -->
+    <h2 class="text-3xl sm:text-4xl md:text-6xl font-bold mb-2">Hi, I'm Onkar Hase</h2>
+    <p class="text-base sm:text-lg md:text-2xl max-w-3xl mx-auto leading-relaxed px-4">
+      Data Analytics & Data Science Enthusiast | Python | SQL | Power BI | Machine Learning
+    </p>
+
+    <!-- Hero Buttons -->
+    <div class="mt-8 space-x-4 flex flex-wrap justify-center gap-4">
+      <a href="images/my resume06.pdf" 
+         class="px-6 py-3 sm:px-8 sm:py-4 bg-black text-blue-700 font-semibold rounded-lg shadow hover:bg-gray-100 text-base sm:text-lg">
+        Download Resume
+      </a>
+      <a href="#projects" 
+         class="px-6 py-3 sm:px-8 sm:py-4 bg-black text-blue-700 font-semibold rounded-lg shadow hover:bg-gray-100 text-base sm:text-lg">
+        View Projects
+      </a>
+      <a href="#contact" 
+         class="px-6 py-3 sm:px-8 sm:py-4 bg-black text-blue-700 font-semibold rounded-lg shadow hover:bg-gray-100 text-base sm:text-lg">
+        Contact Me
+      </a>
+    </div>
+
+    <!-- Social Icons -->
+    <div class="flex space-x-6 mt-8">
+      <a href="https://github.com/Omihase44" target="_blank" rel="noopener" class="transform transition duration-300 hover:scale-125 text-gray-100 hover:text-gray-300 text-4xl sm:text-5xl md:text-6xl">
+        <i class="fab fa-github"></i>
+      </a>
+      <a href="https://www.linkedin.com/in/onkar-hase-4b19102ba/" target="_blank" rel="noopener" class="transform transition duration-300 hover:scale-125 text-blue-600 text-4xl sm:text-5xl md:text-6xl">
+        <i class="fab fa-linkedin"></i>
+      </a>
+    </div>
+
+    <!-- About Card -->
+    <div class="max-w-4xl mx-auto px-6 mt-12 w-full">
+      <div class="bg-black bg-opacity-70 p-6 sm:p-10 rounded-2xl shadow-xl space-y-6 transform transition hover:scale-105">
+        <h3 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 text-blue-400 text-center">About Me</h3>
+        <p class="text-sm sm:text-base md:text-lg leading-relaxed">
+          I am passionate about transforming data into actionable insights. Experienced in Python, SQL, Power BI, and Machine Learning, I enjoy creating dashboards, predictive models, and automating analytical workflows. I am constantly learning new techniques to solve real-world data problems efficiently.
+        </p>
+        <p class="text-sm sm:text-base md:text-lg leading-relaxed">
+          My goal is to leverage data analytics to help businesses make informed decisions and drive growth. With a strong foundation in statistics and programming, I thrive on solving complex challenges using data-driven approaches.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education" class="max-w-6xl mx-auto py-20 px-6">
+    <h2 class="text-3xl font-bold text-center mb-12">Education</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="bg-white text-black p-6 rounded-xl shadow-lg transform transition hover:scale-105">
+        <img src="images/download.jpeg" alt="Pravara Rural Engineering College" class="w-full h-48 object-cover rounded-lg mb-4">
+        <h3 class="font-bold text-xl mb-2">Bachelor of Information Technology</h3>
+        <p class="text-gray-700">Pravara Rural Engineering College</p>
+        <p class="text-gray-500">2022–2026</p>
+      </div>
+      <div class="bg-white text-black p-6 rounded-xl shadow-lg transform transition hover:scale-105">
+        <img src="images/download (1).jpeg" alt="B.G.P. Sahyadri Jr. College" class="w-full h-48 object-cover rounded-lg mb-4">
+        <h3 class="font-bold text-xl">HSC</h3>
+        <p class="text-gray-600">B.G.P. Sahyadri Jr. College, Sangamner</p>
+        <p class="text-gray-500">2020–2022</p>
+      </div>
+      <div class="bg-white text-black p-6 rounded-xl shadow-lg transform transition hover:scale-105">
+        <img src="image/College_Photo.png" alt="Nootan Madhyamik Vidyalaya Chikhali" class="w-full h-48 object-cover rounded-lg mb-4">
+        <h3 class="font-bold text-xl">SSC</h3>
+        <p class="text-gray-600">Nootan Madhyamik Vidyalaya Chikhali</p>
+        <p class="text-gray-500">2019–2020</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="max-w-6xl mx-auto py-20 px-6">
+    <h2 class="text-3xl font-bold text-center mb-12 text-white">Skills</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-center">
+      <div class="bg-white shadow-lg p-6 rounded-xl text-black">
+        <h3 class="font-bold text-lg mb-4">Programming</h3>
+        <p>Python, SQL, R, DAX</p>
+      </div>
+      <div class="bg-white shadow-lg p-6 rounded-xl text-black">
+        <h3 class="font-bold text-lg mb-4">Data Analytics</h3>
+        <p>Pandas, NumPy, Excel, Statistics, EDA</p>
+      </div>
+      <div class="bg-white shadow-lg p-6 rounded-xl text-black">
+        <h3 class="font-bold text-lg mb-4">Visualization</h3>
+        <p>Power BI, Tableau, Matplotlib, Seaborn</p>
+      </div>
+      <div class="bg-white shadow-lg p-6 rounded-xl text-black">
+        <h3 class="font-bold text-lg mb-4">Machine Learning</h3>
+        <p>scikit-learn, Regression, Classification, Clustering, NLP</p>
+      </div>
+      <div class="bg-white shadow-lg p-6 rounded-xl text-black">
+        <h3 class="font-bold text-lg mb-4">Databases</h3>
+        <p>MySQL, PostgreSQL, MongoDB</p>
+      </div>
+      <div class="bg-white shadow-lg p-6 rounded-xl text-black">
+        <h3 class="font-bold text-lg mb-4">Tools</h3>
+        <p>Git, Jupyter, VS Code, Excel, Google Analytics</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="max-w-6xl mx-auto py-20 px-6">
+    <h2 class="text-3xl font-bold text-center mb-12">Projects</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="bg-white text-black rounded-xl shadow-lg overflow-hidden transform transition hover:scale-105">
+        <img src="images/sales.png" class="h-48 w-full object-cover" alt="Sales Dashboard"/>
+        <div class="p-6">
+          <h3 class="font-bold text-xl mb-2">Sales Insights Dashboard</h3>
+          <p class="text-gray-700">Interactive Power BI dashboard to track sales trends using SQL.</p>
+        </div>
+      </div>
+      <div class="bg-white text-black rounded-xl shadow-lg overflow-hidden transform transition hover:scale-105">
+        <img src="images/t20.png" class="h-48 w-full object-cover" alt="T20 Analytics"/>
+        <div class="p-6">
+          <h3 class="font-bold text-xl mb-2">T20 World Cup Analytics</h3>
+          <p class="text-gray-700">Analyzed cricket data with Python & Power BI.</p>
+        </div>
+      </div>
+      <div class="bg-white text-black rounded-xl shadow-lg overflow-hidden transform transition hover:scale-105">
+        <img src="images/big.png" class="h-48 w-full object-cover" alt="Big Mart"/>
+        <div class="p-6">
+          <h3 class="font-bold text-xl mb-2">Big Mart Sales Prediction</h3>
+          <p class="text-gray-700">ML models to predict sales using regression.</p>
+        </div>
+      </div>
+      <div class="bg-white text-black rounded-xl shadow-lg overflow-hidden transform transition hover:scale-105">
+        <img src="images/stock.png" class="h-48 w-full object-cover" alt="Stock Market"/>
+        <div class="p-6">
+          <h3 class="font-bold text-xl mb-2">Stock Market Analysis</h3>
+          <p class="text-gray-700">Forecasting with ARIMA & LSTM models.</p>
+        </div>
+      </div>
+      <div class="bg-white text-black rounded-xl shadow-lg overflow-hidden transform transition hover:scale-105">
+        <img src="images/movie.png" class="h-48 w-full object-cover" alt="Movie Recommendation"/>
+        <div class="p-6">
+          <h3 class="font-bold text-xl mb-2">Movie Recommendation System</h3>
+          <p class="text-gray-700">Recommendation system using ML techniques.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="max-w-6xl mx-auto py-20 px-6">
+    <h2 class="text-3xl font-bold text-center mb-12">Experience</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="bg-white text-black p-6 rounded-xl shadow-lg transform transition hover:scale-105">
+        <h3 class="font-bold text-xl mb-2">Data Science Intern – Maxgen</h3>
+        <p class="text-gray-700 mb-2">Dec 2024 – Jan 2025</p>
+        <ul class="list-disc ml-6 text-gray-700">
+          <li>Data preprocessing, EDA, and ML models.</li>
+          <li>Applied Regression & Clustering algorithms.</li>
+          <li>Data visualization with Matplotlib & Seaborn.</li>
+        </ul>
+      </div>
+      <div class="bg-white text-black p-6 rounded-xl shadow-lg transform transition hover:scale-105">
+        <h3 class="font-bold text-xl mb-2">Data Analytics – NoviTech R&D Private Limited</h3>
+        <p class="text-gray-700 mb-2">March – May 2025</p>
+        <ul class="list-disc ml-6 text-gray-700">
+          <li>Worked on large datasets for trend analysis.</li>
+          <li>Developed ML models using Python and scikit-learn.</li>
+          <li>Created interactive dashboards in Power BI & Tableau.</li>
+        </ul>
+      </div>
+      <div class="bg-white text-black p-6 rounded-xl shadow-lg transform transition hover:scale-105">
+        <h3 class="font-bold text-xl mb-2">Data Science Intern – Acmegrade</h3>
+        <p class="text-gray-700 mb-2">Jun – Aug 2025</p>
+        <ul class="list-disc ml-6 text-gray-700">
+          <li>Worked on large datasets for trend analysis.</li>
+          <li>Developed ML models using scikit-learn.</li>
+          <li>Created dashboards in Power BI & Tableau.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section id="certifications" class="max-w-6xl mx-auto py-20 px-6">
+    <h2 class="text-3xl font-bold text-center mb-12">Certifications</h2>
+    <div id="certGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- JS will populate this grid -->
+    </div>
+  </section>
+
+  <!-- Certificate Modal -->
+  <div id="certificateModal" aria-hidden="true" class="fixed inset-0 bg-black bg-opacity-70 hidden items-center justify-center z-50">
+    <div class="relative bg-white p-4 rounded-lg max-w-3xl w-full mx-4">
+      <button id="closeModalBtn" aria-label="Close certificate" class="absolute -top-3 -right-3 bg-red-600 text-white px-3 py-1 rounded-full shadow-lg">X</button>
+      <img id="certificateImage" src="" alt="Certificate" class="max-h-[80vh] w-full object-contain mx-auto rounded"/>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <section id="contact" class="py-20 bg-black bg-opacity-70">
+    <div class="max-w-4xl mx-auto text-center px-6">
+      <h2 class="text-3xl font-bold mb-8">Get In Touch</h2>
+      <p class="mb-6">📞 +91-9699602430 | 📧 onkarhase06@gmail.com</p>
+      <div class="flex justify-center space-x-6 mb-8">
+        <a href="https://www.linkedin.com/in/yourusername" target="_blank" class="transform transition hover:scale-110 text-blue-600 text-2xl"><i class="fab fa-linkedin"></i></a>
+        <a href="https://github.com/yourusername" target="_blank" class="transform transition hover:scale-110 text-gray-100 text-2xl"><i class="fab fa-github"></i></a>
+        <a href="https://www.instagram.com/yourusername" target="_blank" class="transform transition hover:scale-110 text-pink-500 text-2xl"><i class="fab fa-instagram"></i></a>
+      </div>
+      <form class="bg-white text-black p-6 rounded-xl shadow-lg max-w-xl mx-auto space-y-4" onsubmit="handleContactSubmit(event)">
+        <input id="name" type="text" placeholder="Your Name" class="w-full p-3 border rounded-lg" required>
+        <input id="email" type="email" placeholder="Your Email" class="w-full p-3 border rounded-lg" required>
+        <textarea id="message" placeholder="Your Message" class="w-full p-3 border rounded-lg" rows="4" required></textarea>
+        <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black text-gray-400 text-center py-6">
+    <p>&copy; 2025 Onkar Hase | All Rights Reserved</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Mobile Menu Toggle
+    const btn = document.getElementById("menu-btn");
+    const menu = document.getElementById("menu");
+    btn.addEventListener("click", () => {
+      menu.classList.toggle("hidden");
+    });
+
+    // Certifications data (same entries you provided)
+    const certifications = [
+      {img:"images/maxgen.png", title:"Data Science with ML Internship", org:"Maxgen – Jan 2025"},
+      {img:"images/novitech internship.jpg", title:"Data Analytics 3-month Internship", org:"NoviTech R&D Private Limited – march 2025"},
+      {img:"images/acemegrade intenship.png", title:"Data Science Internship", org:"Acmegrade – Jun 2025"},
+      {img:"images/techno c (1).jpg", title:"C Language", org:"Technorbit – Jun 2025"},
+      {img:"images/techno dsa.jpg", title:"Data Structure Using C", org:"Technorbit – Jun 2025"},
+      {img:"images/corejava.jpg", title:"Core Java", org:"Technorbit – Jun 2025"},
+      {img:"images/coding raja.png", title:"Python Internship", org:"Coding Raja – Jun 2025"},
+      {img:"images/tata.png", title:"GenAI Data Analytics", org:"TCS – 2025"},
+      {img:"images/acme tranning.png", title:"Data Science Training", org:"Acmegrade – 2025"},
+      {img:"images/novitech.png", title:"Data Analyst Masterclass", org:"NoviTech R&D Private Limited – june 2025"},
+      {img:"images/SQL.png", title:"SQL for Data Science", org:"Office Master – 2025"},
+      {img:"images/deloite.png", title:"Deloitte Data Analytics", org:"Deloitte – 2025"},
+      {img:"images/AWS.png", title:"AWS Workshop", org:"PREC Workshop – 2025"},
+      {img:"images/Ai tool.png", title:"AI Tools Workshop", org:"BE10X – 2025"},
+      {img:"images/jatin workshop.png", title:"AI PowerBI Workshop", org:"Jatin – 2025"},
+      {img:"images/powerbi.png", title:"PowerBI Workshop", org:"Office Master – 2025"}
+    ];
+
+    // Populate certification grid safely (avoids document.write)
+    const certGrid = document.getElementById('certGrid');
+    certifications.forEach(cert => {
+      const card = document.createElement('div');
+      card.className = "bg-white text-black p-6 rounded-xl shadow-lg text-center cursor-pointer transform transition hover:scale-105";
+      card.setAttribute('role', 'button');
+      card.tabIndex = 0;
+
+      const img = document.createElement('img');
+      img.src = cert.img;
+      img.alt = cert.title;
+      img.className = "w-40 mx-auto mb-4 object-contain";
+
+      const h3 = document.createElement('h3');
+      h3.className = "font-bold text-xl mb-2";
+      h3.textContent = cert.title;
+
+      const pOrg = document.createElement('p');
+      pOrg.className = "text-gray-700";
+      pOrg.textContent = cert.org;
+
+      const view = document.createElement('p');
+      view.className = "text-blue-600 hover:underline mt-2";
+      view.textContent = "View Certificate";
+
+      card.appendChild(img);
+      card.appendChild(h3);
+      card.appendChild(pOrg);
+      card.appendChild(view);
+
+      // click & keyboard open modal
+      card.addEventListener('click', () => openModal(cert.img));
+      card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') openModal(cert.img); });
+
+      certGrid.appendChild(card);
+    });
+
+    // Modal logic
+    const modal = document.getElementById('certificateModal');
+    const certImage = document.getElementById('certificateImage');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    function openModal(src) {
+      certImage.src = src;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      modal.setAttribute('aria-hidden', 'false');
+      // prevent background scroll
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modal.setAttribute('aria-hidden', 'true');
+      certImage.src = "";
+      document.body.style.overflow = '';
+    }
+    closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', function(e){
+      if(e.target === this) closeModal();
+    });
+    // ESC to close
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal(); });
+
+    // Optional: simple contact form handler (prevents real submit)
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const n = document.getElementById('name').value.trim();
+      const em = document.getElementById('email').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      // simple confirmation — replace with real submit integration if needed
+      alert(`Thanks ${n}! Your message has been captured.\n\nEmail: ${em}\nMessage: ${msg}`);
+      e.target.reset();
+    }
+  </script>
+
+  <!-- Canvas Background Animation -->
+  <script>
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    function resizeCanvas(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    resizeCanvas();
+
+    const stars = [], asteroids = [];
+    function random(min,max){return Math.random()*(max-min)+min;}
+
+    for(let i=0;i<200;i++) stars.push({x:Math.random()*canvas.width, y:Math.random()*canvas.height, radius:Math.random()*1.5, speed:Math.random()*0.5+0.2});
+    for(let i=0;i<15;i++) asteroids.push({x:Math.random()*canvas.width, y:Math.random()*canvas.height, radius:random(5,20), dx:random(-1,1), dy:random(-1,1)});
+
+    function draw(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      // subtle gradient background for depth
+      const grad = ctx.createLinearGradient(0,0,0,canvas.height);
+      grad.addColorStop(0, "#000000");
+      grad.addColorStop(1, "#030712");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+
+      ctx.fillStyle='white';
+      stars.forEach(s=>{
+        ctx.beginPath(); ctx.arc(s.x,s.y,s.radius,0,Math.PI*2); ctx.fill();
+        s.y += s.speed; if(s.y>canvas.height) s.y=0;
+      });
+      ctx.fillStyle='gray';
+      asteroids.forEach(a=>{
+        ctx.beginPath(); ctx.arc(a.x,a.y,a.radius,0,Math.PI*2); ctx.fill();
+        a.x+=a.dx; a.y+=a.dy;
+        if(a.x<0||a.x>canvas.width) a.dx*=-1;
+        if(a.y<0||a.y>canvas.height) a.dy*=-1;
+      });
+      requestAnimationFrame(draw);
+    }
+    draw();
+
+    window.addEventListener('resize', ()=>{
+      resizeCanvas();
+      // update star positions to stay inside new canvas bounds
+      stars.forEach(s => {
+        s.x = Math.min(s.x, canvas.width);
+        s.y = Math.min(s.y, canvas.height);
+      });
+      asteroids.forEach(a => {
+        a.x = Math.min(a.x, canvas.width);
+        a.y = Math.min(a.y, canvas.height);
+      });
+    });
+  </script>
+
+</body>
+</html>
